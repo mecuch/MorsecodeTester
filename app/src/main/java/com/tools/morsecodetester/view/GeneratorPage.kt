@@ -1,0 +1,47 @@
+package com.tools.morsecodetester.view
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavController
+import com.tools.morsecodetester.utils.BackButton
+import com.tools.morsecodetester.utils.MainTitle
+import com.tools.morsecodetester.utils.routes
+
+@Composable
+fun GeneratorPage(navController: NavController){
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .statusBarsPadding(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Start,
+            verticalAlignment = Alignment.CenterVertically
+        ){
+            BackButton {
+                navController.navigate(routes.menupage)
+            }
+        }
+        Column(
+            modifier = Modifier.fillMaxSize()
+        ) {
+            MainTitle("WORK IN PROGRESS")
+            MainTitle("KEEP THE FUCK OUT")
+        }
+
+    }
+}
+
+
+
+
