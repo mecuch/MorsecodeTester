@@ -1,5 +1,7 @@
 package com.tools.morsecodetester.utils
 
+import android.media.MediaPlayer
+import android.media.SoundPool
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
@@ -13,9 +15,16 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -112,16 +121,135 @@ fun NormalTouchButton(
     onClick: () -> Unit,
     text: String
 ) {
+    val borderColor = Color(0xFF4785c5)
+
+    Surface(
+        modifier = Modifier
+            .combinedClickable(onClick = onClick)
+            .border(
+                width = 2.dp,
+                color = borderColor,
+                shape = RoundedCornerShape(4.dp)
+            ),
+        color = Color.White,
+        tonalElevation = 0.dp,
+        shadowElevation = 0.dp
+    ) {
+        NormalTouchTitle(text)
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun DotTouchButton() {
+    val context = LocalContext.current
+    val borderColor = Color(0xFF4785c5)
+
+    // SoundPool
+    val soundPool = remember {
+        SoundPool.Builder()
+            .setMaxStreams(4)
+            .build()
+    }
+
+    // ID załadowanego dźwięku
+    var soundId by remember { mutableStateOf(0) }
+
+    // Załaduj dźwięk raz
+    LaunchedEffect(Unit) {
+        soundId = soundPool.load(context, R.raw.dot, 1)
+    }
+
     Surface(
         modifier = Modifier
             .combinedClickable(
-                onClick = onClick,
+                onClick = {
+                    if (soundId != 0) {
+                        soundPool.play(
+                            soundId,
+                            1.0f,   // leftVolume
+                            1.0f,   // rightVolume
+                            1,      // priority
+                            0,      // loop
+                            1.0f    // rate = 1.0 (normalna prędkość)
+                        )
+                    }
+                }
+            )
+            .border(
+                width = 2.dp,
+                color = borderColor,
+                shape = RoundedCornerShape(24.dp)
             ),
-        color = Color(0xFF4785c5),
-        tonalElevation = 4.dp,
-        shadowElevation = 4.dp
+        color = Color.White,
+        tonalElevation = 0.dp,
+        shadowElevation = 0.dp
     ) {
-        NormalTouchTitle(text)
+        Doticon()
+    }
+
+    // Sprzątanie
+    DisposableEffect(Unit) {
+        onDispose {
+            soundPool.release()
+        }
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun DashTouchButton() {
+    val context = LocalContext.current
+    val borderColor = Color(0xFF4785c5)
+
+    // SoundPool
+    val soundPool = remember {
+        SoundPool.Builder()
+            .setMaxStreams(4)
+            .build()
+    }
+
+    // ID załadowanego dźwięku
+    var soundId by remember { mutableStateOf(0) }
+
+    // Załaduj dźwięk raz
+    LaunchedEffect(Unit) {
+        soundId = soundPool.load(context, R.raw.dash, 1)
+    }
+
+    Surface(
+        modifier = Modifier
+            .combinedClickable(
+                onClick = {
+                    if (soundId != 0) {
+                        soundPool.play(
+                            soundId,
+                            1.0f,   // leftVolume
+                            1.0f,   // rightVolume
+                            1,      // priority
+                            0,      // loop
+                            1.0f    // rate = 1.0 (normalna prędkość)
+                        )
+                    }
+                }
+            )
+            .border(
+                width = 2.dp,
+                color = borderColor,
+                shape = RoundedCornerShape(24.dp)
+            ),
+        color = Color.White,
+        tonalElevation = 0.dp,
+        shadowElevation = 0.dp
+    ) {
+        Dashicon()
+    }
+
+    // Sprzątanie
+    DisposableEffect(Unit) {
+        onDispose {
+            soundPool.release()
+        }
     }
 }
 

@@ -17,3 +17,23 @@ fun MenuLogo(){
             .size(300.dp)
     )
 }
+
+@Composable
+fun Doticon(){
+    Image(
+        painter = painterResource(id = R.drawable.dot),
+        contentDescription = "logo",
+        modifier = Modifier
+            .size(190.dp)
+    )
+}
+
+@Composable
+fun Dashicon(){
+    Image(
+        painter = painterResource(id = R.drawable.dash),
+        contentDescription = "logo",
+        modifier = Modifier
+            .size(190.dp)
+    )
+}
