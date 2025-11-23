@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.tools.morsecodetester.utils.MainTitle
+import com.tools.morsecodetester.utils.MenuLogo
 import com.tools.morsecodetester.utils.MenuNormalTouchButton
 import com.tools.morsecodetester.utils.routes
 
@@ -24,6 +25,7 @@ fun MainMenuPage(navController: NavController){
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
+        MenuLogo()
         MainTitle("v0.1")
         Spacer(Modifier.height(20.dp))
         MenuNormalTouchButton(

@@ -20,8 +20,6 @@ fun GeneratorPage(navController: NavController){
         modifier = Modifier
             .fillMaxSize()
             .statusBarsPadding(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -33,10 +31,11 @@ fun GeneratorPage(navController: NavController){
             }
         }
         Column(
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
-            MainTitle("WORK IN PROGRESS")
-            MainTitle("KEEP THE FUCK OUT")
+            MainTitle("GENERATE!")
         }
 
     }
